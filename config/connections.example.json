@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "version": "0.3.0",
+  "profile_dependencies": {
+    "demo": [],
+    "ai-assisted": [
+      "demo"
+    ],
+    "scheduled": [
+      "ai-assisted"
+    ],
+    "hosted": [
+      "demo"
+    ],
+    "hot-jobs": [
+      "hosted"
+    ],
+    "social-publish": [
+      "hosted"
+    ]
+  },
+  "profile_required": {
+    "demo": [
+      "runtime",
+      "workspace",
+      "catalog",
+      "board"
+    ],
+    "ai-assisted": [
+      "ai-agent",
+      "browser",
+      "employer-sources",
+      "review"
+    ],
+    "scheduled": [
+      "scheduler",
+      "backup",
+      "monitor"
+    ],
+    "hosted": [
+      "browser",
+      "employer-sources",
+      "review",
+      "hosting",
+      "backup"
+    ],
+    "hot-jobs": [
+      "hosting",
+      "telemetry",
+      "analytics"
+    ],
+    "social-publish": [
+      "hosting",
+      "media",
+      "social"
+    ]
+  },
+  "parts": [
+    {
+      "id": "runtime",
+      "example": "Node.js 22+",
+      "implementation": "bundled local application, runtime installed by operator",
+      "cost": "free",
+      "scope": "run local code only",
+      "test": "Node 22+ and npm test pass",
+      "fallback": "install supported LTS or HOLD",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "workspace",
+      "example": "Local computer or approved cloud checkout + Git",
+      "implementation": "owner setup",
+      "cost": "existing device or compute cost",
+      "scope": "only exact project read/write",
+      "test": "verify exact Git commit and folder",
+      "fallback": "private local copy",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "catalog",
+      "example": "Local JSON catalog",
+      "implementation": "bundled",
+      "cost": "no database fee",
+      "scope": "one private writer",
+      "test": "fixture revision, invalid import preserves prior bytes",
+      "fallback": "keep last known catalog",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "board",
+      "example": "Node HTTP read-only board",
+      "implementation": "bundled",
+      "cost": "no local fee",
+      "scope": "localhost visitor read-only",
+      "test": "four fictional jobs, search, detail, no Apply",
+      "fallback": "local preview only",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "ai-agent",
+      "example": "ChatGPT Desktop Work/Codex or coding agent",
+      "implementation": "optional external",
+      "cost": "plan and usage dependent",
+      "scope": "project folder only, no external mutation",
+      "test": "fresh independent walk test with exact source and permission",
+      "fallback": "human workflow",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "browser",
+      "example": "Authorized agent browser/web search or human browser",
+      "implementation": "external",
+      "cost": "browser included or agent usage",
+      "scope": "public official employer reads only",
+      "test": "matching requisition and exact active Apply; missing case HOLD",
+      "fallback": "human review",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "employer-sources",
+      "example": "Approved official employer/ATS pages or feed",
+      "implementation": "external",
+      "cost": "source terms/fees vary",
+      "scope": "permitted read of exact employers",
+      "test": "verify title, ID, location, status and review date",
+      "fallback": "hold missing source",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "review",
+      "example": "Owner reviewed local JSON inputs",
+      "implementation": "bundled adapter contract",
+      "cost": "human time",
+      "scope": "private reviewed data file only",
+      "test": "valid and bad feed, count/identity, preserve absences",
+      "fallback": "retain current catalog",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "sheets",
+      "example": "Google Drive or Sheets (optional)",
+      "implementation": "external adapter not bundled",
+      "cost": "standard Sheets API no added charge; quotas/plan vary",
+      "scope": "read one authorized review tab; separate narrow write approval",
+      "test": "compare exact rows to normalized JSON input",
+      "fallback": "manual local JSON",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "scheduler",
+      "example": "Cron / Windows Task Scheduler or supported AI scheduled task",
+      "implementation": "templates only",
+      "cost": "OS included, agent/host variable",
+      "scope": "one bounded owner-approved schedule",
+      "test": "natural wake, matching receipt, no overlap",
+      "fallback": "manual run",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "backup",
+      "example": "Private owner storage",
+      "implementation": "local copy bundled, off-device external",
+      "cost": "storage cost varies",
+      "scope": "private backup and isolated restore",
+      "test": "checksum and separate restore verification",
+      "fallback": "preserve prior bytes, hold release",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "monitor",
+      "example": "Local receipts and optional approved alerts",
+      "implementation": "local receipts bundled, delivery external",
+      "cost": "local free; provider optional",
+      "scope": "read exact run receipt; no send by default",
+      "test": "safe failure produces HOLD, no false green",
+      "fallback": "manual review",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "hosting",
+      "example": "Node host / HTTPS / persistent volume",
+      "implementation": "external",
+      "cost": "host, domain, storage costs vary",
+      "scope": "public read-only and private writer",
+      "test": "exact live version, mobile/error, recovery",
+      "fallback": "localhost demo",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "telemetry",
+      "example": "Umami site tracker or equivalent",
+      "implementation": "not installed",
+      "cost": "Hobby free within limits; host costs vary",
+      "scope": "minimal nonpersonal job_id click events",
+      "test": "test property confirms exact event and separate remote clicks",
+      "fallback": "no analytics",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "analytics",
+      "example": "Umami aggregate dashboard/manual file or authorized API",
+      "implementation": "aggregate schema bundled, collector external",
+      "cost": "manual export or paid API plan; see provider",
+      "scope": "exact property aggregate read, no visitor or account-wide credentials",
+      "test": "full prior local day, row sum equals chart, unknown IDs HOLD",
+      "fallback": "no ranking; continue other drafts",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "media",
+      "example": "Private text/visual/video preparation",
+      "implementation": "report data bundled, rendering external",
+      "cost": "manual text free; media tools may cost",
+      "scope": "verified public facts and authorized assets",
+      "test": "current factual mobile-readable draft, no invented claim",
+      "fallback": "plain private text draft",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    },
+    {
+      "id": "social",
+      "example": "Native social interface or Upload-Post plugin/MCP",
+      "implementation": "external; no sender bundled",
+      "cost": "Upload-Post free tier limits, paid plan varies",
+      "scope": "read exact account/queue first, separately approved edition/destination",
+      "test": "approved test or private staging, exact native receipt and no replay",
+      "fallback": "keep draft private",
+      "actual": {
+        "status": "UNVERIFIED",
+        "owner": "",
+        "target": "",
+        "plan": "",
+        "approved_scope": "",
+        "tested_version": "",
+        "tested_at": "",
+        "evidence": ""
+      }
+    }
+  ]
+}

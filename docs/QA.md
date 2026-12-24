@@ -11,3 +11,6 @@ December 23, 2026 Pacific. Built clean generic source, no production code, users
 
 ## v0.2.0 automation/skills expansion
 19 offline regression tests passed: 11 prior board cases plus eight automation cases (local calendar window, missing aggregate HOLD, reconciled metrics, invalid/unknown data HOLD, eligibility, actual temp-file refresh and backup and no-change/failed-feed preservation, stale revision lease, overlapping lock). Tested local readback only. No autonomous official-source discovery, natural cron/Task Scheduler wake, live deployment, analytics connector, social publishing, or independent fresh-agent walk test. Re-run `npm test` in a clean checkout; use actual owner-approved source observations and isolate recovery before production. No private employer data or account credentials.
+
+## v0.3.0 connection guide and inventory
+25 offline regression tests passed: 19 prior cases and six inventory checks (blank HOLD, local-only recorded readiness, scheduled dependencies, separate analytics/social scopes, malformed/missing/duplicate fields and unknown profiles, and tampered profile list). The checker is deliberately record-only and does not connect to accounts or prove that owner evidence is truthful. No actual external access, cost, authentication, scheduled runtime, live hosting or social delivery was exercised.

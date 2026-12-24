@@ -1,6 +1,6 @@
 {
   "name": "community-jobs-board",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,7 +13,8 @@
     "test": "node --test tests/*.test.mjs",
     "backup": "node src/cli.mjs backup",
     "automate:refresh": "node src/automation.mjs refresh",
-    "automate:report": "node src/automation.mjs report"
+    "automate:report": "node src/automation.mjs report",
+    "connections:check": "node scripts/check-connections.mjs"
   },
   "license": "MIT"
 }

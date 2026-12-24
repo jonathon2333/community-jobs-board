@@ -1,6 +1,8 @@
 # Runnable local automation and opt-in schedule templates
 
 ## Requirements and guardrails
+Read [Connection setup](../docs/CONNECTIONS.md) and check the private inventory for the chosen profile before scheduling. A local fixture can be tested independently; recorded structural readiness is not real provider access. No connector or schedule has been activated.
+
 Node 22+, an owner-controlled folder and config, private filesystem, reviewed feed files, one write owner, supported scheduler (optional), and source rights. Nothing creates schedules or accesses employer sites, analytics providers, social accounts or applications. No credentials or live data belong in Git. First run all tests and fictional demo; use a separate temporary non-demo fixture for refresh tests. Production operator must verify official source and exact Apply routes, review observations and test recovery before enabling. Do not run automated jobs from a cloud CI checkout with ephemeral data. CI runs offline tests only.
 
 ## Local commands

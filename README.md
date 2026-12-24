@@ -2,7 +2,11 @@
 
 A small, configurable, open-source local or industry job board. Create a board for your town, volunteer network, or trade with no AI subscription or paid database required for the local demo.
 
-**v0.2.0 is an owner-operated starter, not a turnkey live aggregator.** It was built using lessons from running a real community board, but contains fresh generic code and fictional listings only. It never submits applications or collects résumés.
+**v0.3.0 is an owner-operated starter, not a turnkey live aggregator.** It was built using lessons from running a real community board, but contains fresh generic code and fictional listings only. It never submits applications or collects résumés.
+
+## START HERE — connection requirements
+
+Read [the full connection setup and costs guide](docs/CONNECTIONS.md), then copy [the connected-parts inventory](config/connections.example.json) to `config/connections.local.json`. An AI should begin with [AGENTS.md](AGENTS.md). Run `npm run connections:check -- demo` to review missing requirements; blank records correctly HOLD. Each deployment chooses its own accounts, plans, exact scopes, evidence and owner — no external connections or subscriptions are preconfigured.
 
 ## What you need
 

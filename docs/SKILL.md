@@ -2,6 +2,8 @@
 
 Use this when a board owner wants to create or refresh a local or industry jobs board. Start with why: who will this help, where, and which real sources have permission? Create a requirements card with Node, device, accounts, add-ons, costs, inputs, scope and owner. No ChatGPT subscription is needed for this starter.
 
+First read ../AGENTS.md and [connection setup](CONNECTIONS.md). Fill the private connection inventory and review the selected profile with `npm run connections:check -- demo` (replace demo with the chosen profile). The checker confirms claims are recorded, not provider access. HOLD when required unverified.
+
 Inputs: current config, reviewed feed file(s), catalog revision and last verified outcome. Work offline first. Do not change live accounts, start schedules, or publish unless explicitly authorized.
 
 1. Read README, SOURCES, OPERATIONS and QA; identify last verified version.
