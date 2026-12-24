@@ -1,0 +1,19 @@
+{
+  "name": "community-jobs-board",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "node src/cli.mjs demo",
+    "import": "node src/cli.mjs import",
+    "test": "node --test tests/*.test.mjs",
+    "backup": "node src/cli.mjs backup",
+    "automate:refresh": "node src/automation.mjs refresh",
+    "automate:report": "node src/automation.mjs report"
+  },
+  "license": "MIT"
+}

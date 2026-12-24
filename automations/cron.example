@@ -1,0 +1,5 @@
+# EXAMPLE ONLY. Do not install automatically. Change to your local business timezone.
+# Replace absolute paths; keep config, data, receipt logs and analytics private.
+# CRON_TZ=America/Los_Angeles
+# 0 6 * * * cd /absolute/project && BOARD_CONFIG=/private/board.json BOARD_DATA=/private/catalog.json BOARD_RECEIPTS=/private/receipts /absolute/npm run automate:refresh >> /private/automation.log 2>&1
+# 0 7 * * * cd /absolute/project && BOARD_CONFIG=/private/board.json BOARD_DATA=/private/catalog.json BOARD_RECEIPTS=/private/receipts BOARD_ANALYTICS=/private/prior-day-aggregate.json /absolute/npm run automate:report >> /private/automation.log 2>&1

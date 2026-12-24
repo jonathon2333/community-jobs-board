@@ -1,0 +1,6 @@
+---
+name: job-social-drafts
+description: Prepare private daily ranked, student-fit and new-listing drafts without posting or manufacturing metrics.
+---
+# Private social preparation
+Run `npm run automate:report` for the configured local date. Hot Jobs uses an owner-reviewed, complete prior local-day aggregate with per-job count, sum equal to chart total, remote counts separate, exact IDs and source receipt. Missing/unknown is HOLD, not zero; never fabricate rankings or pad the list. Verify each currently visible local job and employer Apply route before using it. Student candidates require actual hours, age, transport and eligibility; part-time is only a candidate, not proof. New candidates are first-local records only; use the exact first-public receipt before calling a job newly live. Create one dated draft per edition and intended platform, keep factual details and current CTA, preserve audience distinctions. Verify mobile readability and live/queued receipts separately before any approved send. No posts, auto-publishing, account switching, replies, duplicate accepted drafts or private visitor records. Use the existing tracker to record each edition/date/account as draft, queued, live, no eligible jobs or hold; never claim click equals application.

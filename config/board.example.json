@@ -1,0 +1,1 @@
+{"name":"Community Jobs Board","tagline":"Local work. Real opportunities.","region":"Example County","accent":"#12665c","timezone":"America/Los_Angeles","staleDays":14,"pageSize":12,"demo":true,"sources":[{"id":"example-employers","label":"Fictional employer feed","adapter":"json-file","file":"examples/jobs.json"}]}
