@@ -1,6 +1,6 @@
 # Connection setup and component inventory
 
-**Purpose:** Know exactly what your AI needs, what is already implemented, and what remains to connect, before starting work. This is the v0.3.0 public template, not an export of another operator's real accounts. No third-party accounts, paid plans, employer feeds, analytics tracking, social channels, domains or scheduled jobs are connected by downloading this repo.
+**Purpose:** Know exactly what your AI needs, what is already implemented, and what remains to connect, before starting work. The v0.3.0 public template remains the baseline; this is its v0.3.1 private candidate, not an export of another operator's real accounts. No third-party accounts, paid plans, employer feeds, analytics tracking, social channels, domains or scheduled jobs are connected by downloading this repo.
 
 **Start small:** the local board needs Node.js 22+, files and a terminal. It does not need ChatGPT, a database service, any API key, MCP, an AI subscription, an add-on, social publishing or hosting. Optional AI helps research and maintain the board; it is not a runtime dependency. Every live connection is a separate setup/test and owner decision.
 
@@ -97,3 +97,5 @@ Follow [automations/README](../automations/README.md). Set `BOARD_CONFIG`, `BOAR
 ## Step 7 — First independent walk test
 
 Give the new agent only the owner-approved project folder + private sanitized inventory + START/STOP/NEXT note. Separately, reviewer keeps expected answers. Score purpose/owner, exact source/version, requirement/access, prior verified result, authorized next action, real safe check or justified HOLD, and truthful handoff. Record each actual result with evidence, no coaching. Any unknown or stale source stays HOLD. A structural inventory check is not this independent walk test, real operational proof, or deployment approval.
+
+The private v0.3.1 integrity candidate adds no connectors, credentials, runtime dependency, or configuration fields. The existing local JSON catalog/backup read path must pass strict schema, normalized record and date validation; if it fails, leave the original unchanged and use an independently identified isolated restore. Provider authenticity and live availability remain separately verified.

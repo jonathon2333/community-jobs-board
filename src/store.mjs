@@ -1,11 +1,11 @@
 import {readFile,mkdir,open,rename,unlink,copyFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
-import {empty,loadConfig,merge} from './model.mjs';
+import {empty,loadConfig,merge,validateCatalog} from './model.mjs';
 export async function config(path=process.env.BOARD_CONFIG??'config/board.example.json'){
  return loadConfig(JSON.parse(await readFile(path,'utf8')));
 }
 export async function readCatalog(path){
- try{const x=JSON.parse(await readFile(path,'utf8'));if(x.schema!==1||!Array.isArray(x.jobs)||!Number.isSafeInteger(x.revision))throw Error('Corrupt store');return x}
+ try{const x=JSON.parse(await readFile(path,'utf8'));return validateCatalog(x)}
  catch(e){if(e.code==='ENOENT')return empty();throw e}
 }
 export async function writeImport(path,batches,now,expectedRevision=null){

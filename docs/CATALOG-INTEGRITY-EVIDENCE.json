@@ -1,0 +1,507 @@
+[
+  {
+    "case": "valid_v030_backup",
+    "baseline": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "https://example.invalid/one",
+              "description": "",
+              "checkedAt": "2026-12-27T12:00:00.000Z",
+              "closeAt": null,
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "https://example.invalid/one",
+          "description": "",
+          "checkedAt": "2026-12-27T12:00:00.000Z",
+          "closeAt": null,
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "https://example.invalid/one",
+              "description": "",
+              "checkedAt": "2026-12-27T12:00:00.000Z",
+              "closeAt": null,
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "https://example.invalid/one",
+          "description": "",
+          "checkedAt": "2026-12-27T12:00:00.000Z",
+          "closeAt": null,
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    }
+  },
+  {
+    "case": "bad_status",
+    "baseline": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "https://example.invalid/one",
+              "description": "",
+              "checkedAt": "2026-12-27T12:00:00.000Z",
+              "closeAt": null,
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "https://example.invalid/one",
+          "description": "",
+          "checkedAt": "2026-12-27T12:00:00.000Z",
+          "closeAt": null,
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "list": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      }
+    }
+  },
+  {
+    "case": "bad_check",
+    "baseline": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "https://example.invalid/one",
+              "description": "",
+              "checkedAt": "unknown",
+              "closeAt": null,
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "https://example.invalid/one",
+          "description": "",
+          "checkedAt": "unknown",
+          "closeAt": null,
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "list": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      }
+    }
+  },
+  {
+    "case": "extra_private",
+    "baseline": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "https://example.invalid/one",
+              "description": "",
+              "checkedAt": "2026-12-27T12:00:00.000Z",
+              "closeAt": null,
+              "privateNote": "fictional-private-marker",
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "https://example.invalid/one",
+          "description": "",
+          "checkedAt": "2026-12-27T12:00:00.000Z",
+          "closeAt": null,
+          "privateNote": "fictional-private-marker",
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "list": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      }
+    }
+  },
+  {
+    "case": "unsafe_url",
+    "baseline": {
+      "health": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "revision": 1
+        }
+      },
+      "list": {
+        "status": 200,
+        "body": {
+          "demo": true,
+          "total": 1,
+          "page": 1,
+          "pageSize": 10,
+          "revision": 1,
+          "updatedAt": "2026-12-27T12:00:00Z",
+          "facets": {
+            "locations": [
+              "Example"
+            ],
+            "categories": [
+              "Example"
+            ],
+            "types": [
+              "Part-time"
+            ]
+          },
+          "jobs": [
+            {
+              "id": "fixture:one",
+              "title": "Fictional Assistant",
+              "employer": "Example Co",
+              "location": "Example",
+              "category": "Example",
+              "type": "Part-time",
+              "workMode": "On-site",
+              "pay": "",
+              "url": "javascript:bad()",
+              "description": "",
+              "checkedAt": "2026-12-27T12:00:00.000Z",
+              "closeAt": null,
+              "source": "Fictional",
+              "demo": true
+            }
+          ]
+        }
+      },
+      "detail": {
+        "status": 200,
+        "body": {
+          "id": "fixture:one",
+          "title": "Fictional Assistant",
+          "employer": "Example Co",
+          "location": "Example",
+          "category": "Example",
+          "type": "Part-time",
+          "workMode": "On-site",
+          "pay": "",
+          "url": "javascript:bad()",
+          "description": "",
+          "checkedAt": "2026-12-27T12:00:00.000Z",
+          "closeAt": null,
+          "source": "Fictional",
+          "demo": true
+        }
+      }
+    },
+    "candidate": {
+      "health": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "list": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      },
+      "detail": {
+        "status": 503,
+        "body": {
+          "error": "Board temporarily unavailable"
+        }
+      }
+    }
+  }
+]

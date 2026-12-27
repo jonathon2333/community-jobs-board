@@ -5,6 +5,11 @@ export function cleanText(v,name,required=true,limit=TEXT_LIMIT){
 }
 export function instant(v,label){
  if(typeof v!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?(?:Z|[+-]\d\d:\d\d)$/.test(v)||!Number.isFinite(Date.parse(v)))throw Error('Invalid '+label+'; explicit timezone required');
+ // Date.parse accepts some impossible Gregorian dates and 24:00 rollovers.
+ const [year,month,day,hour,minute,second]=v.slice(0,19).split(/[-T:]/).map(Number);
+ const leap=year%4===0&&(year%100!==0||year%400===0);
+ const days=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31];
+ if(month<1||month>12||day<1||day>days[month-1]||hour>23||minute>59||second>59)throw Error('Invalid '+label+'; impossible calendar date/time');
  return new Date(v).toISOString();
 }
 function sourceId(v){if(typeof v!=='string'||! /^[a-z0-9][a-z0-9_-]{0,63}$/.test(v))throw Error('Invalid source id');return v}
@@ -32,8 +37,28 @@ export function normalize(raw,source,now){
  return {id:sourceId(source.id)+':'+externalId,sourceId:source.id,externalId,title:cleanText(raw.title,'title',true,160),employer:cleanText(raw.employer,'employer',true,160),location:cleanText(raw.location,'location',true,100),category:cleanText(raw.category,'category',true,100),type:cleanText(raw.type,'type',true,100),workMode:raw.workMode,pay:cleanText(raw.pay??'','pay',false,120),url:url.href,description,status:raw.status,checkedAt,closeAt};
 }
 export function empty(){return {schema:1,revision:0,updatedAt:null,jobs:[]}}
+const catalogKeys=['schema','revision','updatedAt','jobs'];
+const jobKeys=['id','sourceId','externalId','title','employer','location','category','type','workMode','pay','url','description','status','checkedAt','closeAt','firstListed'];
+function exactKeys(obj,keys){return obj!==null&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k))}
+// Validate a saved snapshot before serving, importing, reporting or backing it up.
+// Reject rather than filter or repair corrupt records: hiding bad rows can disguise a bad backup.
+export function validateCatalog(catalog){
+ const bad=()=>{throw Error('Corrupt store: invalid saved catalog; preserve and verify a known-good backup')};
+ if(!exactKeys(catalog,catalogKeys)||catalog.schema!==1||!Number.isSafeInteger(catalog.revision)||catalog.revision<0||!Array.isArray(catalog.jobs))bad();
+ if(catalog.revision===0){if(catalog.updatedAt!==null||catalog.jobs.length!==0)bad();return catalog}
+ let updated;try{updated=instant(catalog.updatedAt,'updatedAt')}catch{bad()}
+ const ids=new Set();
+ for(const j of catalog.jobs){
+  if(!exactKeys(j,jobKeys)||ids.has(j.id))bad();
+  let core,first;
+  try{core=normalize(j,{id:j.sourceId},updated);first=instant(j.firstListed,'firstListed')}catch{bad()}
+  if(Date.parse(first)>Date.parse(updated)||Object.entries(core).some(([key,value])=>j[key]!==value))bad();
+  ids.add(j.id);
+ }
+ return catalog;
+}
 export function merge(previous,batches,now){
- if(previous.schema!==1||!Array.isArray(previous.jobs))throw Error('Invalid catalog');
+ validateCatalog(previous);instant(now,'current time');
  const map=new Map(previous.jobs.map(j=>[j.id,j])); const seen=new Set();let changed=0;
  // Validate all records before mutating persistent state; absent records never mean closed.
  for(const {source,records} of batches){
@@ -49,7 +74,7 @@ export function merge(previous,batches,now){
    map.set(next.id,{...next,firstListed:old?.firstListed??now});changed++;
   }
  }
- return {catalog:changed?{schema:1,revision:previous.revision+1,updatedAt:now,jobs:[...map.values()]}:previous,changed};
+ return {catalog:changed?validateCatalog({schema:1,revision:previous.revision+1,updatedAt:now,jobs:[...map.values()]}):previous,changed};
 }
 export function availability(j,config,now){
  if(j.status==='closed')return 'closed';
@@ -66,8 +91,9 @@ function filtered(catalog,config,now){
  return known.filter(j=>{if(seen.has(j.url))return false;seen.add(j.url);return true});
 }
 export function publicJob(j,config){
- const {sourceId,externalId,firstListed,status,...rest}=j;
- return {...rest,source:config.sources.find(s=>s.id===sourceId)?.label??sourceId,demo:config.demo};
+ // Explicit public fields, even for callers using an object directly.
+ const {id,title,employer,location,category,type,workMode,pay,url,description,checkedAt,closeAt,sourceId}=j;
+ return {id,title,employer,location,category,type,workMode,pay,url,description,checkedAt,closeAt,source:config.sources.find(s=>s.id===sourceId)?.label??sourceId,demo:config.demo};
 }
 export function browse(catalog,config,params,now){
  let results=filtered(catalog,config,now);
