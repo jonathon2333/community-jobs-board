@@ -57,8 +57,14 @@ export function validateCatalog(catalog){
  }
  return catalog;
 }
+// A valid snapshot is still unsafe to use if the local clock predates its commit.
+export function requireCurrentClock(catalog,now){
+ const current=instant(now,'current time');
+ if(catalog.updatedAt!==null&&Date.parse(current)<Date.parse(instant(catalog.updatedAt,'catalog timestamp')))throw Error('Clock precedes committed catalog; hold until verified current time');
+ return current;
+}
 export function merge(previous,batches,now){
- validateCatalog(previous);instant(now,'current time');
+ validateCatalog(previous);requireCurrentClock(previous,now);
  const map=new Map(previous.jobs.map(j=>[j.id,j])); const seen=new Set();let changed=0;
  // Validate all records before mutating persistent state; absent records never mean closed.
  for(const {source,records} of batches){
@@ -96,6 +102,7 @@ export function publicJob(j,config){
  return {id,title,employer,location,category,type,workMode,pay,url,description,checkedAt,closeAt,source:config.sources.find(s=>s.id===sourceId)?.label??sourceId,demo:config.demo};
 }
 export function browse(catalog,config,params,now){
+ requireCurrentClock(catalog,now);
  let results=filtered(catalog,config,now);
  const facets={locations:[...new Set(results.map(j=>j.location))].sort(),categories:[...new Set(results.map(j=>j.category))].sort(),types:[...new Set(results.map(j=>j.type))].sort()};
  const q=(params.q??'').trim().toLowerCase().slice(0,200);
@@ -105,6 +112,7 @@ export function browse(catalog,config,params,now){
  return {demo:config.demo,total:results.length,page,pageSize:config.pageSize,revision:catalog.revision,updatedAt:catalog.updatedAt,facets,jobs:results.slice(offset,offset+config.pageSize).map(j=>publicJob(j,config))};
 }
 export function detail(catalog,config,id,now){
+ requireCurrentClock(catalog,now);
  const j=catalog.jobs.find(x=>x.id===id);if(!j)return {status:404};
  if(availability(j,config,now)!=='open')return {status:410};
  return {status:200,job:publicJob(j,config)};

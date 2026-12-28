@@ -4,12 +4,13 @@ import {resolve,dirname} from 'node:path';
 import {randomUUID,createHash} from 'node:crypto';
 import {config,readCatalog,writeImport,backup} from './store.mjs';
 import {loadBatches} from './adapters.mjs';
-import {availability,browse} from './model.mjs';
+import {availability,browse,requireCurrentClock} from './model.mjs';
 import {pathToFileURL} from 'node:url';
 export function localDay(date,timezone){const a=new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(date));return ['year','month','day'].map(k=>a.find(x=>x.type===k).value).join('-')}
 export function priorDay(day){return new Date(Date.parse(day+'T00:00:00Z')-86400000).toISOString().slice(0,10)}
 const safeCount=v=>Number.isSafeInteger(v)&&v>=0;
 export function dailyReport(cat,cfg,now,aggregate=null){
+ requireCurrentClock(cat,now);
  const day=localDay(now,cfg.timezone),previous=priorDay(day),counts={open:0,closed:0,expired:0,uncertain:0,stale:0};
  for(const j of cat.jobs)counts[availability(j,cfg,now)]++;
  const first=browse(cat,cfg,{page:1},now),eligible=[];
@@ -36,7 +37,7 @@ export async function runAutomation({mode,cfg,data,receiptDir,now=new Date().toI
    if(cfg.demo)throw Error('Use fictional demo seed, never auto-import a demo config');
    if(!cfg.sources.length)throw Error('No reviewed sources configured');
    const batches=await loadBatches(cfg); // all reads before any write
-   const before=await readCatalog(data);
+   const before=await readCatalog(data);requireCurrentClock(before,now);
    if(before.revision){const file=resolve(receiptDir,runId+'-before.json');const rev=await backup(data,file);const bytes=await readFile(file);const captured=JSON.parse(bytes);if(rev!==before.revision||captured.revision!==before.revision)throw Error('Before-image changed during backup; retry only after verifying writer');receipt.backup={revision:rev,file:runId+'-before.json',sha256:createHash('sha256').update(bytes).digest('hex'),restoreTested:false};}
    const result=await writeImport(data,batches,now,before.revision);const observed=await readCatalog(data);if(observed.revision!==result.catalog.revision||JSON.stringify(observed)!==JSON.stringify(result.catalog))throw Error('Catalog readback mismatch; investigate before retry');receipt={...receipt,status:result.changed?'COMMITTED':'NO_CHANGE',revision:observed.revision,changed:result.changed,sourceCount:batches.length,publicDelivery:'UNVERIFIED'};
   }else{const cat=await readCatalog(data);receipt={...receipt,status:cat.revision?'DRAFT_REVIEW':'HOLD',revision:cat.revision,report:dailyReport(cat,cfg,now,aggregate)};}

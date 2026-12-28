@@ -1,6 +1,6 @@
 # Community Jobs Board
 
-> **v0.3.1 private review candidate (2026-12-27):** Reject invalid saved catalogs before public GETs, refresh, report or backup. A damaged status/date/URL or unknown field is a board-unavailable error, not a listing or a false zero. No new services or configuration. Existing production and public v0.3.0 remain unchanged until approved. See [QA receipt](docs/QA.md).
+> **v0.3.2 private review candidate (2026-12-28):** Hold when the operating clock predates the committed catalog; previously closed-by-expiry jobs cannot silently reappear due to a regressed clock. No new dependency, connection, deployment or data schema. Approved public v0.3.1 remains unchanged. See [QA receipt](docs/QA.md).
 
 A small, configurable, open-source local or industry job board. Create a board for your town, volunteer network, or trade with no AI subscription or paid database required for the local demo.
 
